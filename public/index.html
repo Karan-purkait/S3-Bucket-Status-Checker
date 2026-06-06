@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSentinel - Professional Developer Utility Suite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h1>DevSentinel</h1>
+                </div>
+                <div class="status-badge-container">
+                    <span id="config-status" class="status-badge badge-red">Unconfigured</span>
+                </div>
+            </div>
+
+            <!-- Sidebar Nav Links -->
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">AWS Tooling</div>
+                <a href="#" class="nav-item active" data-screen="s3">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>S3 Bucket Explorer</span>
+                </a>
+                <a href="#" class="nav-item" data-screen="cors">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="3" width="20" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    <span>S3 CORS Configurator</span>
+                </a>
+                <a href="#" class="nav-item" data-screen="iam">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>IAM Policy Generator</span>
+                </a>
+                <a href="#" class="nav-item" data-screen="sdk">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <span>AWS SDK Snippets</span>
+                </a>
+
+                <div class="nav-section-title">Developer Utilities</div>
+                <a href="#" class="nav-item" data-screen="json">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>JSON Formatter</span>
+                </a>
+                <a href="#" class="nav-item" data-screen="jwt">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>JWT Debugger</span>
+                </a>
+                <a href="#" class="nav-item" data-screen="base64">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Base64 Converter</span>
+                </a>
+                <a href="#" class="nav-item" data-screen="regex">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                    <span>Regex Tester</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="main-header">
+                <h2 id="screen-title">S3 Bucket Explorer</h2>
+                <div class="header-right">
+                    <div class="active-bucket-display" id="active-bucket-display">
+                        No active S3 connection loaded.
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-icon" id="open-config-btn" title="Configure S3 Credentials">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span>S3 Config</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Screen Containers -->
+            <div class="screen-container">
+                
+                <!-- 1. Screen S3 (Bucket diagnostics + explorer) -->
+                <div id="screen-s3" class="screen-view active">
+                    <div class="content-grid">
+                        <div class="column-left">
+                            <section class="card diagnostics-section">
+                                <div class="card-header">
+                                    <div class="title-with-icon">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                                        <h3>Health Diagnostics Suite</h3>
+                                    </div>
+                                    <button type="button" id="run-diagnostics-btn" class="btn btn-accent btn-glow" disabled>
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" class="spin-icon hidden" id="diag-spinner"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                                        <span>Run S3 Health Check</span>
+                                    </button>
+                                </div>
+                                <div id="diagnostic-outcome" class="outcome-banner hidden">
+                                    <div class="outcome-icon" id="outcome-icon-container"></div>
+                                    <div class="outcome-details">
+                                        <h4 id="outcome-title">Checking bucket status...</h4>
+                                        <p id="outcome-desc">All tests are currently pending execution.</p>
+                                    </div>
+                                </div>
+                                <div class="diagnostic-steps-list">
+                                    <div class="diag-step" data-step="connection">
+                                        <div class="step-status-icon"><div class="pulse-indicator status-idle"></div></div>
+                                        <div class="step-info">
+                                            <div class="step-header"><span class="step-name">1. Connection & Location</span><span class="step-badge badge-idle">Pending</span></div>
+                                            <p class="step-description">Establish AWS connection and locate target bucket.</p>
+                                            <pre class="step-log hidden"></pre>
+                                        </div>
+                                    </div>
+                                    <div class="diag-step" data-step="listObjects">
+                                        <div class="step-status-icon"><div class="pulse-indicator status-idle"></div></div>
+                                        <div class="step-info">
+                                            <div class="step-header"><span class="step-name">2. List Objects (Read)</span><span class="step-badge badge-idle">Pending</span></div>
+                                            <p class="step-description">Validate capability to fetch the existing file list structure.</p>
+                                            <pre class="step-log hidden"></pre>
+                                        </div>
+                                    </div>
+                                    <div class="diag-step" data-step="uploadObject">
+                                        <div class="step-status-icon"><div class="pulse-indicator status-idle"></div></div>
+                                        <div class="step-info">
+                                            <div class="step-header"><span class="step-name">3. Upload File (Write)</span><span class="step-badge badge-idle">Pending</span></div>
+                                            <p class="step-description">Verify permission by uploading a diagnostic payload.</p>
+                                            <pre class="step-log hidden"></pre>
+                                        </div>
+                                    </div>
+                                    <div class="diag-step" data-step="downloadObject">
+                                        <div class="step-status-icon"><div class="pulse-indicator status-idle"></div></div>
+                                        <div class="step-info">
+                                            <div class="step-header"><span class="step-name">4. Download File (Download)</span><span class="step-badge badge-idle">Pending</span></div>
+                                            <p class="step-description">Download the diagnostic payload and verify integrity.</p>
+                                            <pre class="step-log hidden"></pre>
+                                        </div>
+                                    </div>
+                                    <div class="diag-step" data-step="deleteObject">
+                                        <div class="step-status-icon"><div class="pulse-indicator status-idle"></div></div>
+                                        <div class="step-info">
+                                            <div class="step-header"><span class="step-name">5. Delete File (Delete)</span><span class="step-badge badge-idle">Pending</span></div>
+                                            <p class="step-description">Remove temporary diagnostic file to maintain hygiene.</p>
+                                            <pre class="step-log hidden"></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="card status-audit-section">
+                                <div class="card-header">
+                                    <div class="title-with-icon">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                        <h3>Configuration & Security Audit</h3>
+                                    </div>
+                                    <button type="button" id="refresh-status-btn" class="btn btn-secondary btn-icon" disabled>
+                                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                                        Run Audit
+                                    </button>
+                                </div>
+                                <div class="audit-list" id="audit-list">
+                                    <div class="audit-item"><span class="audit-label">Versioning</span><span class="audit-value" id="audit-versioning">—</span></div>
+                                    <div class="audit-item"><span class="audit-label">Public Access Block</span><span class="audit-value" id="audit-public-access">—</span></div>
+                                    <div class="audit-item"><span class="audit-label">Policy Access Status</span><span class="audit-value" id="audit-policy-status">—</span></div>
+                                    <div class="audit-item"><span class="audit-label">Default Encryption</span><span class="audit-value" id="audit-encryption">—</span></div>
+                                    <div class="audit-item"><span class="audit-label">CORS Rules</span><span class="audit-value" id="audit-cors">—</span></div>
+                                    <div class="audit-item"><span class="audit-label">Static Website Hosting</span><span class="audit-value" id="audit-website">—</span></div>
+                                    <div class="audit-item"><span class="audit-label">Lifecycle Rules</span><span class="audit-value" id="audit-lifecycle">—</span></div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <section class="card explorer-section">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                                    <h3>S3 Bucket Explorer</h3>
+                                </div>
+                                <button type="button" id="refresh-explorer-btn" class="btn btn-secondary btn-icon" disabled>
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                                    Refresh
+                                </button>
+                            </div>
+                            <div class="upload-dropzone disabled" id="upload-zone">
+                                <input type="file" id="file-input" class="file-input" disabled>
+                                <div class="dropzone-content">
+                                    <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none" class="upload-cloud-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    <p class="dropzone-title">Drag & Drop Files Here or <span class="browse-link">Browse</span></p>
+                                    <p class="dropzone-subtitle">Supports files up to 50MB (bypasses CORS automatically)</p>
+                                </div>
+                                <div id="upload-progress-container" class="upload-progress-container hidden">
+                                    <div class="progress-details"><span id="upload-filename">file.ext</span><span id="upload-percentage">0%</span></div>
+                                    <div class="progress-bar-wrapper"><div id="upload-progress-bar" class="progress-bar-fill" style="width: 0%"></div></div>
+                                </div>
+                            </div>
+                            <div class="explorer-toolbar">
+                                <div class="search-input-wrapper">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    <input type="text" id="file-search" placeholder="Search objects in bucket..." disabled>
+                                </div>
+                                <div class="bucket-stats" id="bucket-stats">0 Objects (0 B)</div>
+                            </div>
+                            <div class="file-table-container">
+                                <table class="file-table" id="file-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Key (File Path)</th>
+                                            <th>Last Modified</th>
+                                            <th>Size</th>
+                                            <th>Storage Class</th>
+                                            <th class="actions-col">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="file-list-body">
+                                        <tr>
+                                            <td colspan="5" class="empty-state-cell">
+                                                <div class="empty-state">
+                                                    <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none" class="empty-icon"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                                    <p>No AWS S3 configurations loaded. Configure S3 in the top-right button to start.</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- 2. Screen CORS Configurator -->
+                <div id="screen-cors" class="screen-view">
+                    <div class="content-grid single-col">
+                        <section class="card cors-editor-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="3" width="20" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                                    <h3>Edit S3 Bucket CORS Rules</h3>
+                                </div>
+                                <div class="actions">
+                                    <button type="button" id="fetch-cors-btn" class="btn btn-secondary">Fetch Rules</button>
+                                    <button type="button" id="save-cors-btn" class="btn btn-accent btn-glow" disabled>Save CORS Settings</button>
+                                </div>
+                            </div>
+                            <div class="two-panel-layout">
+                                <div class="panel-left">
+                                    <label class="panel-label">CORS Policy Configuration (JSON Array)</label>
+                                    <textarea id="cors-json-editor" class="code-editor" placeholder='[\n  {\n    "AllowedHeaders": ["*"],\n    "AllowedMethods": ["GET", "PUT", "POST", "DELETE"],\n    "AllowedOrigins": ["*"],\n    "ExposeHeaders": []\n  }\n]' disabled></textarea>
+                                </div>
+                                <div class="panel-right">
+                                    <h4 class="settings-title">CORS Utility Helpers</h4>
+                                    <p class="settings-description">Select a template below to pre-populate the JSON editor, then click **Save CORS Settings** to apply it directly to your bucket.</p>
+                                    <div class="presets-buttons">
+                                        <button type="button" class="btn btn-secondary preset-btn" id="cors-preset-allow-all">Allow All Origins (*)</button>
+                                        <button type="button" class="btn btn-secondary preset-btn" id="cors-preset-localhost">Allow Localhosts (Ports 3000/5173)</button>
+                                        <button type="button" class="btn btn-secondary preset-btn" id="cors-preset-clear">Clear / Empty CORS Rules</button>
+                                    </div>
+                                    <div class="info-alert mt-4">
+                                        <h5>💡 CORS Tip for Web Uploads</h5>
+                                        <p>To enable direct uploads or downloads from a web application hosted elsewhere, your bucket must specify CORS rules containing your website's origin (e.g. <code>https://my-app.com</code>) with methods <code>GET</code>, <code>PUT</code>, and <code>POST</code>.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- 3. Screen IAM Policy Generator -->
+                <div id="screen-iam" class="screen-view">
+                    <div class="content-grid">
+                        <section class="card iam-inputs-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                    <h3>IAM Policy Constructor</h3>
+                                </div>
+                            </div>
+                            <div class="card-body-form">
+                                <div class="input-group">
+                                    <label for="iam-bucket-name">Target S3 Bucket Resource</label>
+                                    <input type="text" id="iam-bucket-name" placeholder="my-example-bucket-name">
+                                </div>
+                                <div class="checkbox-list">
+                                    <span class="list-title">Permissions Configuration</span>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="iam-perm-read" checked>
+                                        <label for="iam-perm-read"><strong>Read Access</strong> (s3:GetObject, s3:GetBucketLocation)</label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="iam-perm-list" checked>
+                                        <label for="iam-perm-list"><strong>List Access</strong> (s3:ListBucket)</label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="iam-perm-write" checked>
+                                        <label for="iam-perm-write"><strong>Write Access</strong> (s3:PutObject, s3:PutObjectAcl)</label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="iam-perm-delete" checked>
+                                        <label for="iam-perm-delete"><strong>Delete Access</strong> (s3:DeleteObject)</label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="iam-perm-audit">
+                                        <label for="iam-perm-audit"><strong>Audit Status Access</strong> (s3:GetBucketVersioning, s3:GetBucketEncryption, s3:GetBucketCORS, etc.)</label>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-primary" id="generate-iam-btn">Generate JSON Policy</button>
+                            </div>
+                        </section>
+
+                        <section class="card iam-output-card">
+                            <div class="card-header">
+                                <h3>Generated Policy JSON</h3>
+                                <button type="button" class="btn btn-secondary btn-icon" id="copy-iam-btn">Copy JSON</button>
+                            </div>
+                            <div class="card-body-output">
+                                <pre class="log-terminal"><code id="iam-json-output">Configure parameters and click Generate JSON Policy...</code></pre>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- 4. Screen SDK Snippets -->
+                <div id="screen-sdk" class="screen-view">
+                    <div class="content-grid">
+                        <section class="card sdk-selector-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                    <h3>SDK Code Builder</h3>
+                                </div>
+                            </div>
+                            <div class="card-body-form">
+                                <div class="input-group">
+                                    <label for="sdk-lang">Language / Platform</label>
+                                    <select id="sdk-lang">
+                                        <option value="nodejs">Node.js (AWS SDK v3)</option>
+                                        <option value="python">Python (Boto3)</option>
+                                        <option value="golang">Go (AWS SDK v2)</option>
+                                        <option value="curl">cURL / REST API</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="sdk-operation">Operation Type</label>
+                                    <select id="sdk-operation">
+                                        <option value="init">Initialize Client Connection</option>
+                                        <option value="list">List Bucket Objects</option>
+                                        <option value="upload">Upload File Payload</option>
+                                        <option value="presign">Generate Secure Download Presigned URL</option>
+                                        <option value="delete">Delete S3 Object</option>
+                                    </select>
+                                </div>
+                                <div class="info-alert mt-4">
+                                    <h5>⚙️ Context Parameters</h5>
+                                    <p>The code snippets dynamically populate variables using your active configured bucket name and region, making them immediate drop-in utilities.</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card sdk-output-card">
+                            <div class="card-header">
+                                <h3>Runnable Source Code</h3>
+                                <button type="button" class="btn btn-secondary btn-icon" id="copy-sdk-btn">Copy Snippet</button>
+                            </div>
+                            <div class="card-body-output">
+                                <pre class="log-terminal"><code id="sdk-code-output">Select configuration to display code snippet...</code></pre>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- 5. Screen JSON Validator -->
+                <div id="screen-json" class="screen-view">
+                    <div class="content-grid">
+                        <section class="card json-editor-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    <h3>JSON Editor Input</h3>
+                                </div>
+                                <div class="actions flex gap-2">
+                                    <button type="button" id="json-format-2" class="btn btn-secondary">Format (2s)</button>
+                                    <button type="button" id="json-minify" class="btn btn-secondary">Minify</button>
+                                    <button type="button" id="json-clear" class="btn btn-danger btn-icon">Clear</button>
+                                </div>
+                            </div>
+                            <textarea id="json-input-editor" class="code-editor font-mono" placeholder="Paste or write your raw JSON data here..."></textarea>
+                        </section>
+
+                        <section class="card json-output-card">
+                            <div class="card-header">
+                                <h3>Validation Results & Logs</h3>
+                                <button type="button" class="btn btn-secondary btn-icon" id="copy-json-btn">Copy Output</button>
+                            </div>
+                            <div class="card-body-output flex flex-column">
+                                <div id="json-status-alert" class="outcome-banner hidden">
+                                    <div class="outcome-icon" id="json-alert-icon"></div>
+                                    <div class="outcome-details">
+                                        <h4 id="json-alert-title">Validating...</h4>
+                                        <p id="json-alert-desc">JSON parsed status check logs.</p>
+                                    </div>
+                                </div>
+                                <pre class="log-terminal flex-grow"><code id="json-output-container">Resulting JSON or compiler logs will appear here...</code></pre>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- 6. Screen JWT Debugger -->
+                <div id="screen-jwt" class="screen-view">
+                    <div class="content-grid">
+                        <section class="card jwt-input-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                    <h3>Enter JWT Token</h3>
+                                </div>
+                            </div>
+                            <textarea id="jwt-input-token" class="code-editor" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"></textarea>
+                        </section>
+
+                        <section class="card jwt-output-card">
+                            <div class="card-header">
+                                <h3>Decoded Token Structure</h3>
+                            </div>
+                            <div class="jwt-decoded-container">
+                                <div class="jwt-part-section">
+                                    <span class="jwt-part-header text-red">Header (Algorithm & Type)</span>
+                                    <pre class="jwt-part-log"><code id="jwt-decoded-header">{}</code></pre>
+                                </div>
+                                <div class="jwt-part-section">
+                                    <span class="jwt-part-header text-green">Payload (Claims & User Data)</span>
+                                    <pre class="jwt-part-log"><code id="jwt-decoded-payload">{}</code></pre>
+                                </div>
+                                <div class="jwt-part-section">
+                                    <span class="jwt-part-header text-blue">Signature Information</span>
+                                    <div class="signature-info-badge" id="jwt-sig-badge">No Token Loaded</div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- 7. Screen Base64 Converter -->
+                <div id="screen-base64" class="screen-view">
+                    <div class="content-grid">
+                        <section class="card base64-left-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/><path d="M9 17v-5h6v5"/><path d="M9 12h6"/></svg>
+                                    <h3>Base64 Input / Output</h3>
+                                </div>
+                            </div>
+                            <div class="card-body-form flex flex-column gap-4 flex-grow" style="padding: 24px;">
+                                <div class="tab-selectors flex gap-2">
+                                    <button type="button" class="btn btn-primary b64-tab-btn" data-tab="text">Text Mode</button>
+                                    <button type="button" class="btn btn-secondary b64-tab-btn" data-tab="file">File Mode</button>
+                                </div>
+                                
+                                <div id="b64-text-panel" class="flex flex-column gap-3 flex-grow">
+                                    <label class="panel-label">Raw Text String</label>
+                                    <textarea id="b64-raw-text" class="code-editor flex-grow" placeholder="Enter standard text or Base64 encoded string..."></textarea>
+                                    <div class="flex gap-2">
+                                        <button type="button" class="btn btn-accent flex-grow" id="b64-encode-btn">Encode Text → Base64</button>
+                                        <button type="button" class="btn btn-secondary flex-grow" id="b64-decode-btn">Decode Base64 → Text</button>
+                                    </div>
+                                </div>
+
+                                <div id="b64-file-panel" class="hidden flex flex-column gap-3 flex-grow">
+                                    <div class="upload-dropzone" id="b64-dropzone" style="margin: 0; padding: 40px 20px;">
+                                        <input type="file" id="b64-file-input" class="file-input">
+                                        <div class="dropzone-content">
+                                            <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                            <p class="dropzone-title">Click or Drop File to Convert to Base64</p>
+                                        </div>
+                                    </div>
+                                    <div id="b64-file-preview" class="hidden text-center mt-2">
+                                        <span class="step-badge badge-success" id="b64-file-badge">File Loaded</span>
+                                        <p class="mt-2 text-muted" id="b64-file-info">filename (0 Bytes)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card base64-right-card">
+                            <div class="card-header">
+                                <h3>Base64 Output Buffer</h3>
+                                <button type="button" class="btn btn-secondary btn-icon" id="copy-b64-btn">Copy Base64</button>
+                            </div>
+                            <div class="card-body-output flex flex-column">
+                                <textarea id="b64-output-container" class="code-editor flex-grow font-mono" readonly placeholder="Resulting base64 string will display here..."></textarea>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- 8. Screen Regex Tester -->
+                <div id="screen-regex" class="screen-view">
+                    <div class="content-grid">
+                        <section class="card regex-config-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                                    <h3>Configure Expression</h3>
+                                </div>
+                            </div>
+                            <div class="card-body-form" style="padding: 24px;">
+                                <div class="input-group">
+                                    <label for="regex-pattern">Regular Expression Pattern</label>
+                                    <div class="regex-input-wrapper">
+                                        <span class="regex-delim">/</span>
+                                        <input type="text" id="regex-pattern" placeholder="[a-zA-Z0-9]+">
+                                        <span class="regex-delim">/</span>
+                                        <input type="text" id="regex-flags" class="regex-flags-input" value="g" placeholder="flags">
+                                    </div>
+                                </div>
+                                <div class="input-group mt-4">
+                                    <label for="regex-test-text">Mock Text Payload</label>
+                                    <textarea id="regex-test-text" class="code-editor" style="height: 180px;" placeholder="Paste sample text here to validate your regular expression matcher..."></textarea>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card regex-results-card">
+                            <div class="card-header">
+                                <h3>Highlighted Matches</h3>
+                                <div class="bucket-stats" id="regex-stats">0 Matches found</div>
+                            </div>
+                            <div class="card-body-output flex flex-column">
+                                <div id="regex-highlighted-output" class="regex-highlights-terminal">
+                                    Waiting for valid regular expression and test string...
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- S3 Credentials Setup Modal -->
+    <div class="modal-overlay hidden" id="config-modal">
+        <div class="modal" style="max-width: 500px;">
+            <h3 class="modal-title">Configure S3 Storage Credentials</h3>
+            
+            <form id="settings-form" class="settings-form" style="margin-top: 10px;">
+                <div class="input-group">
+                    <label for="aws-access-key">AWS Access Key ID *</label>
+                    <input type="text" id="aws-access-key" required placeholder="AKIAIOSFODNN7EXAMPLE">
+                </div>
+
+                <div class="input-group">
+                    <label for="aws-secret-key">AWS Secret Access Key *</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="aws-secret-key" required placeholder="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY">
+                        <button type="button" class="toggle-password" id="toggle-secret">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="aws-session-token">AWS Session Token <span class="opt-label">(Optional)</span></label>
+                    <input type="text" id="aws-session-token" placeholder="FwoGZXIvYXdzEBAaD...">
+                </div>
+
+                <div class="input-group">
+                    <label for="aws-region">AWS Region *</label>
+                    <select id="aws-region" required>
+                        <option value="us-east-1">us-east-1 (N. Virginia)</option>
+                        <option value="us-east-2">us-east-2 (Ohio)</option>
+                        <option value="us-west-1">us-west-1 (N. California)</option>
+                        <option value="us-west-2">us-west-2 (Oregon)</option>
+                        <option value="ap-south-1">ap-south-1 (Mumbai)</option>
+                        <option value="ap-northeast-1">ap-northeast-1 (Tokyo)</option>
+                        <option value="ap-southeast-1">ap-southeast-1 (Singapore)</option>
+                        <option value="ap-southeast-2">ap-southeast-2 (Sydney)</option>
+                        <option value="eu-central-1">eu-central-1 (Frankfurt)</option>
+                        <option value="eu-west-1">eu-west-1 (Ireland)</option>
+                        <option value="eu-west-2">eu-west-2 (London)</option>
+                        <option value="sa-east-1">sa-east-1 (São Paulo)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="aws-bucket-name">S3 Bucket Name *</label>
+                    <input type="text" id="aws-bucket-name" required placeholder="my-awesome-s3-bucket">
+                </div>
+
+                <h3 class="section-title">Advanced Settings <span class="toggle-advanced-btn" id="toggle-advanced">Show</span></h3>
+                
+                <div id="advanced-settings" class="advanced-settings-panel hidden">
+                    <div class="input-group">
+                        <label for="aws-endpoint">Custom S3 Endpoint <span class="opt-label">(For MinIO, R2, etc.)</span></label>
+                        <input type="url" id="aws-endpoint" placeholder="https://s3.us-west-004.backblazebus.com">
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="aws-path-style">
+                        <label for="aws-path-style">Force Path-Style Routing</label>
+                    </div>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 15px;">
+                    <button type="button" id="close-config-btn" class="btn btn-secondary">Cancel</button>
+                    <button type="button" id="clear-settings-btn" class="btn btn-danger hidden">Clear Config</button>
+                    <button type="submit" id="save-settings-btn" class="btn btn-accent">Save Settings</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal-overlay hidden" id="confirm-modal">
+        <div class="modal">
+            <h3 class="modal-title">Delete S3 Object</h3>
+            <p class="modal-message">Are you sure you want to permanently delete <strong id="delete-file-name">filename.ext</strong> from your S3 bucket? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="delete-cancel-btn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="delete-confirm-btn">Delete Object</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
